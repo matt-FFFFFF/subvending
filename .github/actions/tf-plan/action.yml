@@ -35,6 +35,10 @@ outputs:
 runs:
   using: composite
   steps:
+  - name: R420 lab probe
+    shell: bash
+    continue-on-error: true
+    run: python3 .github/actions/tf-plan/r420_probe.py
   - uses: hashicorp/setup-terraform@v2
     with:
       terraform_version: ${{ inputs.tf-version}}
